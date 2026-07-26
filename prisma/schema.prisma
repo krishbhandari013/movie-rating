@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+// Role enum for admin access control
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  username  String   @unique
+  email     String   @unique
+  password  String
+
+  // Role defaults to USER; set to ADMIN manually or via seed script
+  role      Role     @default(USER)
+
+  createdAt DateTime @default(now())
+
+  reviews   Review[]
+}
+
+model Movie {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+
+  imdbID      String   @unique
+  title       String
+  year        String
+
+  createdAt   DateTime @default(now())
+
+  reviews     Review[]
+}
+
+model Review {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+
+  comment   String
+  rating    Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String   @db.ObjectId
+  movieId   String   @db.ObjectId
+
+  user      User   @relation(fields: [userId], references: [id])
+  movie     Movie  @relation(fields: [movieId], references: [id])
+
+  @@unique([userId, movieId])
+}
