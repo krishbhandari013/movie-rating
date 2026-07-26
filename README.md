@@ -2,6 +2,16 @@
 
 A full-stack movie review platform built with Next.js, Prisma, MongoDB, and Tailwind CSS.
 
+**Live:** [movie-rating-alpha-coral.vercel.app](https://movie-rating-alpha-coral.vercel.app/)  
+### Admin Login
+**Admin Panel:** [movie-rating-alpha-coral.vercel.app/admin](https://movie-rating-alpha-coral.vercel.app/admin)
+
+
+
+
+- **Email:** `admin@example.com`
+- **Password:** `admin123`
+
 ## Tech Stack
 
 - **Framework:** Next.js (App Router)
@@ -52,12 +62,7 @@ npx prisma generate
 npm run dev
 ```
 
-### Admin Login
 
-
-
-- **Email:** `admin@example.com`
-- **Password:** `admin123`
 
 ## Project Structure
 
