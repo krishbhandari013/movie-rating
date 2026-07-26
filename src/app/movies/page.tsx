@@ -34,7 +34,7 @@ export default function Movies() {
   async function fetchMovies(querySearch: string, queryGenre: string) {
     setLoading(true);
     const query = [querySearch, queryGenre].filter(Boolean).join(" ") || "movies";
-    const res = await fetch(`http://www.omdbapi.com/?s=${query}&apikey=e8fd1f65`);
+    const res = await fetch(`https://www.omdbapi.com/?s=${query}&apikey=e8fd1f65`);
     const data = await res.json();
     setMovies(data.Search || []);
     setLoading(false);
